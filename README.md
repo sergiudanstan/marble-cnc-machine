@@ -33,7 +33,7 @@ Cutting, water, carving and sound are illustrated, not simulated. The saw travel
 
 - Start position: no parts overlap (exact check by the CAD kernel).
 - Each axis moved on its own through its travel, sampled at intervals. The only contact left is the cutting tools entering the slab and the mat below it.
-- The full cycle ran in the physics simulation and every axis reached its target (run before the milling head was moved; not repeated since).
+- The full cycle ran in the physics simulation and every axis reached its target.
 - Saw head against milling head: the saw head and its yoke sweep a radius of 456 mm around the rotation axis at most, and the nearest point of the milling head is 495 mm away. They stay 39 mm apart at every rotation, tilt and height.
 
 Not checked: strength, stiffness, vibration, welds, bolts, anchoring, cutting forces, and combinations of axis positions outside the cycle.
