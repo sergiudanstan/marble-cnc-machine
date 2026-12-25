@@ -1,0 +1,21 @@
+partdown 3
+part "Front splash gate" {
+  material "304 stainless"
+  color "#c6cbce"
+  made by laser then bend then weld
+
+  param height = 330 mm in 300..340 mm "Gate height"
+  // Low gate in front of the slab
+  sketch sheet_plan on xy(560 mm) { outline = rect(3300 mm, 8 mm, center: [0, -1610 mm]) }
+  sheet = extrude(sheet_plan, height)
+  // Folded top edge
+  sketch edge_plan on xz(1595 mm) { outline = rect(3300 mm, 30 mm, center: [0, 880 mm], corner: 8 mm) }
+  edge = extrude(edge_plan, 30 mm)
+  // Stays
+  sketch stays_plan on xy { outline = repeat(rect(60 mm, 50 mm, center: [0, 0], corner: 6 mm), at: [[-1560 mm, -1584 mm], [0, -1584 mm], [1560 mm, -1584 mm]]) }
+  stays = extrude(stays_plan, 880 mm)
+  // Stay feet
+  sketch stay_feet_plan on xy { outline = repeat(rect(140 mm, 120 mm, center: [0, 0], corner: 8 mm), at: [[-1560 mm, -1584 mm], [0, -1584 mm], [1560 mm, -1584 mm]]) }
+  stay_feet = extrude(stay_feet_plan, 14 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

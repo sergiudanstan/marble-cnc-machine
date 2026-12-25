@@ -1,0 +1,12 @@
+partdown 3
+part "Marble slab, 30 mm" {
+  material "Marble" (density: 2700 kg/m3)
+  color "#eceae4"
+  made by saw then grind
+
+  param thick = 30 mm in 20..30 mm "Slab thickness"
+  // Polished slab
+  sketch slab_plan on xy(820 mm) { outline = polygon([[-1470 mm, -1400 mm], [640 mm, -1400 mm], [640 mm, 260 mm], [-1455 mm, 250 mm]], corner: 5 mm) }
+  slab = extrude(slab_plan, thick)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,31 @@
+partdown 3
+part "Rotating yoke" {
+  material "Cast iron" (density: 7200 kg/m3)
+  // rough: estimated, the real part is hollow or bought
+  mass 120 kg
+  color "#e3e6e4"
+  made by cast then machine then coat
+
+  param arm = 70 mm in 60..80 mm "Arm thickness"
+  // Slewing ring
+  sketch ring_plan on xy(1576 mm) { outline = circle(d: 196 mm, center: [-190 mm, -515 mm]) }
+  ring = extrude(ring_plan, 45 mm)
+  // Neck, narrower than the blade offset
+  sketch neck_plan on xy(1520 mm) { outline = circle(d: 190 mm, center: [-190 mm, -515 mm]) }
+  neck = extrude(neck_plan, 58 mm)
+  // Cast arm behind the spindle
+  sketch bracket_plan on yz(-280 mm) { outline = polygon([[-590 mm, 1522 mm], [-590 mm, 1562 mm], [-160 mm, 1562 mm], [-160 mm, 1200 mm], [-230 mm, 1200 mm], [-230 mm, 1470 mm], [-282 mm, 1522 mm]], corner: 10 mm) }
+  bracket = extrude(bracket_plan, 180 mm)
+  // Tilt gearbox
+  sketch tilt_boss_plan on xz(142 mm) { outline = circle(d: 190 mm, center: [-190 mm, 1300 mm]) }
+  tilt_boss = extrude(tilt_boss_plan, 88 mm)
+  // Tilt motor
+  sketch tilt_motor_plan on xz(62 mm) { outline = rect(110 mm, 110 mm, center: [-190 mm, 1300 mm], corner: 12 mm) }
+  tilt_motor = extrude(tilt_motor_plan, 82 mm)
+  // Cover screws
+  sketch boss_screws_plan on xz(136 mm) { outline = repeat(circle(d: 14 mm), at: [[-122.45 mm, 1339 mm], [-190 mm, 1378 mm], [-257.55 mm, 1339 mm], [-257.55 mm, 1261 mm], [-190 mm, 1222 mm], [-122.45 mm, 1261 mm]]) }
+  boss_screws = extrude(boss_screws_plan, 8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame spin = place(origin: [-190 mm, -515 mm, 1300 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame tilt = place(origin: [-190 mm, -515 mm, 1300 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,30 @@
+partdown 3
+part "Milling ram" {
+  material "1018 steel"
+  // rough: estimated, the real part is hollow or bought
+  mass 95 kg
+  color "#e3e6e4"
+  made by saw then weld then machine then coat
+
+  param height = 760 mm in 700..800 mm "Ram height"
+  // Ram plate
+  sketch plate_plan on xy(1560 mm) { outline = rect(200 mm, 34 mm, center: [270 mm, -422 mm], corner: 6 mm) }
+  plate = extrude(plate_plan, height)
+  // Carriages, lower pair
+  sketch shoes_plan on xy(1690 mm) { outline = rect(50 mm, 60 mm, center: [210 mm, -388 mm], corner: 4 mm) - rect(29.4 mm, 34.4 mm, center: [210 mm, -358.3 mm])+rect(50 mm, 60 mm, center: [330 mm, -388 mm], corner: 4 mm) - rect(29.4 mm, 34.4 mm, center: [330 mm, -358.3 mm]) }
+  shoes = extrude(shoes_plan, 170 mm)
+  // Carriages, upper pair
+  sketch shoes_b_plan on xy(2000 mm) { outline = rect(50 mm, 60 mm, center: [210 mm, -388 mm], corner: 4 mm) - rect(29.4 mm, 34.4 mm, center: [210 mm, -358.3 mm])+rect(50 mm, 60 mm, center: [330 mm, -388 mm], corner: 4 mm) - rect(29.4 mm, 34.4 mm, center: [330 mm, -358.3 mm]) }
+  shoes_b = extrude(shoes_b_plan, 170 mm)
+  // Spindle clamp, lower
+  sketch clamp_plan on xy(1620 mm) { outline = rect(190 mm, 120 mm, center: [270 mm, -497 mm], corner: 14 mm) - circle(d: 140.4 mm, center: [270 mm, -515 mm]) }
+  clamp = extrude(clamp_plan, 90 mm)
+  // Spindle clamp, upper
+  sketch clamp_b_plan on xy(1800 mm) { outline = rect(190 mm, 120 mm, center: [270 mm, -497 mm], corner: 14 mm) - circle(d: 140.4 mm, center: [270 mm, -515 mm]) }
+  clamp_b = extrude(clamp_b_plan, 90 mm)
+  // Lift motor with brake
+  sketch motor_plan on xy(2318 mm) { outline = rect(110 mm, 110 mm, center: [270 mm, -440 mm], corner: 12 mm) }
+  motor = extrude(motor_plan, 180 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame up = place(origin: [270 mm, -470 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

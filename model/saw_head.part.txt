@@ -1,0 +1,31 @@
+partdown 3
+part "Saw spindle, 18 kW" {
+  material "Cast iron" (density: 4500 kg/m3)
+  // rough: estimated, the real part is hollow or bought
+  mass 140 kg
+  color "#3a444d"
+  bought
+
+  param d = 180 mm in 170..190 mm "Motor diameter"
+  // Water-cooled motor
+  sketch motor_plan on yz(-380 mm) { outline = circle(d: d, center: [-515 mm, 1300 mm]) }
+  motor = extrude(motor_plan, 270 mm)
+  // Cooling fins
+  sketch fins_plan on yz(-340 mm) { outline = rect(196 mm, 9 mm, center: [-515 mm, 1228 mm], corner: 2 mm)+rect(196 mm, 9 mm, center: [-515 mm, 1252 mm], corner: 2 mm)+rect(196 mm, 9 mm, center: [-515 mm, 1276 mm], corner: 2 mm)+rect(196 mm, 9 mm, center: [-515 mm, 1300 mm], corner: 2 mm)+rect(196 mm, 9 mm, center: [-515 mm, 1324 mm], corner: 2 mm)+rect(196 mm, 9 mm, center: [-515 mm, 1348 mm], corner: 2 mm)+rect(196 mm, 9 mm, center: [-515 mm, 1372 mm], corner: 2 mm) }
+  fins = extrude(fins_plan, 190 mm)
+  // Front bearing
+  sketch nose_plan on yz(-112 mm) { outline = circle(d: 120 mm, center: [-515 mm, 1300 mm]) }
+  nose = extrude(nose_plan, 20 mm)
+  // Rear cap
+  sketch end_cap_plan on yz(-396 mm) { outline = circle(d: 150 mm, center: [-515 mm, 1300 mm]) }
+  end_cap = extrude(end_cap_plan, 18 mm)
+  // Tilt plate on the yoke arm
+  sketch tilt_plate_plan on xz(232 mm) { outline = circle(d: 180 mm, center: [-190 mm, 1300 mm]) }
+  tilt_plate = extrude(tilt_plate_plan, 208 mm)
+  // Terminal box
+  sketch box_plan on xy(1385 mm) { outline = rect(120 mm, 90 mm, center: [-250 mm, -515 mm], corner: 8 mm) }
+  box = extrude(box_plan, 36 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame tilt = place(origin: [-190 mm, -515 mm, 1300 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame ax = place(origin: [-190 mm, -515 mm, 1300 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,20 @@
+partdown 3
+part "Saddle servo motor" {
+  material "Cast iron" (density: 4500 kg/m3)
+  // rough: estimated, the real part is hollow or bought
+  mass 16 kg
+  color "#2a2e33"
+  bought
+
+  param length = 230 mm in 200..240 mm "Motor length"
+  // Coupling housing
+  sketch coupling_plan on yz(1750 mm) { outline = rect(110 mm, 110 mm, center: [-275 mm, 1940 mm], corner: 8 mm) - circle(d: 60 mm, center: [-275 mm, 1940 mm]) }
+  coupling = extrude(coupling_plan, 50 mm)
+  // Motor body
+  sketch body_plan on yz(1798 mm) { outline = rect(104 mm, 104 mm, center: [-275 mm, 1940 mm], corner: 12 mm) }
+  body = extrude(body_plan, length)
+  // Connector
+  sketch plug_plan on xz(255 mm) { outline = rect(45 mm, 47 mm, center: [1962.5 mm, 2011.5 mm], corner: 6 mm) }
+  plug = extrude(plug_plan, 40 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

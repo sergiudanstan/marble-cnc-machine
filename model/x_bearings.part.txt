@@ -1,0 +1,15 @@
+partdown 3
+part "Screw bearing housings" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#3a444d"
+  made by cast then machine then coat
+
+  param bore = 37 mm in 37..40 mm "Bearing bore"
+  // Free end
+  sketch left_block_plan on yz(-1700 mm) { outline = rect(100 mm, 130 mm, center: [-280 mm, 1940 mm], corner: 10 mm) - circle(d: bore, center: [-275 mm, 1940 mm]) }
+  left_block = extrude(left_block_plan, 50 mm)
+  // Fixed end
+  sketch right_block_plan on yz(1692 mm) { outline = rect(100 mm, 130 mm, center: [-280 mm, 1940 mm], corner: 10 mm) - circle(d: bore, center: [-275 mm, 1940 mm]) }
+  right_block = extrude(right_block_plan, 58 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

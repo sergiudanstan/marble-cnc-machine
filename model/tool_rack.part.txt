@@ -1,0 +1,26 @@
+partdown 3
+part "Tool rack" {
+  material "1018 steel"
+  // rough: estimated, the real part is hollow or bought
+  mass 60 kg
+  color "#3a444d"
+  made by laser then bend then weld then coat
+
+  param length = 1300 mm in 1200..1300 mm "Rack length"
+  // Feet
+  sketch feet_plan on xy { outline = repeat(rect(160 mm, 160 mm, center: [0, 0], corner: 8 mm), at: [[-60 mm, 515 mm], [1160 mm, 515 mm]]) }
+  feet = extrude(feet_plan, 16 mm)
+  // Posts
+  sketch posts_plan on xy(10 mm) { outline = repeat(rect(80 mm, 80 mm, center: [0, 0], corner: 6 mm), at: [[-60 mm, 515 mm], [1160 mm, 515 mm]]) }
+  posts = extrude(posts_plan, 770 mm)
+  // Shelf
+  sketch shelf_plan on xy(778 mm) { outline = rect(length, 190 mm, center: [550 mm, 537 mm], corner: 8 mm) }
+  shelf = extrude(shelf_plan, 24 mm)
+  // Tool pockets
+  sketch forks_plan on xy(803 mm) { outline = repeat(circle(d: 48 mm), at: [[20 mm, 505 mm], [171.4 mm, 505 mm], [322.8 mm, 505 mm], [474.2 mm, 505 mm], [625.6 mm, 505 mm], [777 mm, 505 mm], [928.4 mm, 505 mm], [1079.8 mm, 505 mm]]) }
+  forks = cut(forks_plan, depth: 26 mm)
+  // Splash plate behind the tools
+  sketch back_plan on xz(-620 mm) { outline = rect(1300 mm, 220 mm, center: [550 mm, 900 mm]) }
+  back = extrude(back_plan, 8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,23 @@
+partdown 3
+part "Control desk" {
+  material "1018 steel"
+  // rough: estimated, the real part is hollow or bought
+  mass 95 kg
+  color "#e3e6e4"
+  made by laser then bend then weld then coat
+
+  param tilt_h = 1050 mm in 1000..1100 mm "Desk height"
+  // Foot
+  sketch foot_plan on xy { outline = rect(460 mm, 420 mm, center: [2800 mm, -1750 mm], corner: 30 mm) }
+  foot = extrude(foot_plan, 24 mm)
+  // Column
+  sketch column_plan on xy(20 mm) { outline = rect(180 mm, 140 mm, center: [2800 mm, -1730 mm], corner: 20 mm) }
+  column = extrude(column_plan, 950 mm)
+  // Sloping desk
+  sketch desk_plan on yz(2520 mm) { outline = polygon([[-1960 mm, 960 mm], [-1590 mm, 960 mm], [-1590 mm, 1160 mm], [-1960 mm, 1040 mm]], corner: 8 mm) }
+  desk = extrude(desk_plan, 560 mm)
+  // Screen housing
+  sketch head_plan on yz(2520 mm) { outline = polygon([[-1680 mm, 1120 mm], [-1590 mm, 1120 mm], [-1520 mm, 1680 mm], [-1610 mm, 1690 mm]], corner: 10 mm) }
+  head = extrude(head_plan, 560 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

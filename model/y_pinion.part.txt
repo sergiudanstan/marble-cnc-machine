@@ -1,0 +1,16 @@
+partdown 3
+part "Drive pinion, 20 teeth" {
+  material "4140 steel"
+  color "#9aa4ab"
+  made by machine then heat_treat
+
+  param face = 46 mm in 40..46 mm "Tooth width"
+  // Runs on the rack
+  sketch teeth_plan on xy(1452 mm) { outline = gear(20, module: 6 mm, backlash: 0.4 mm) }
+  teeth = extrude(teeth_plan, face)
+  // Shaft up to the gearbox
+  sketch hub_plan on xy(1490 mm) { outline = circle(d: 50 mm, center: [0, 0]) }
+  hub = extrude(hub_plan, 69 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame ax = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

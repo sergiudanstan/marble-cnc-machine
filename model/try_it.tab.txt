@@ -1,0 +1,806 @@
+{
+ "title": "Try it",
+ "about": "Saws a marble slab, then mills a rosette",
+ "show": "world",
+ "format": "4.159",
+ "physics": 8,
+ "result": "simulated",
+ "place": "factory",
+ "design": {
+  "fixed": true,
+  "flexible": [
+   "blade",
+   "mill_tool",
+   "y_pinion",
+   "y_rack",
+   "x_screw"
+  ],
+  "hollow": [
+   "relief"
+  ]
+ },
+ "joints": {
+  "y_axis": {
+   "friction": "300 N",
+   "sound": "motor"
+  },
+  "x_axis": {
+   "friction": "200 N",
+   "sound": "motor"
+  },
+  "saw_lift": {
+   "friction": "9000 N",
+   "sound": "motor"
+  },
+  "mill_lift": {
+   "friction": "4000 N",
+   "sound": "motor"
+  },
+  "saw_rotate": {
+   "friction": "40 N·m",
+   "sound": "motor"
+  },
+  "saw_tilt": {
+   "friction": "3000 N·m",
+   "sound": "motor"
+  },
+  "blade_spin": {
+   "friction": "1 N·m",
+   "sound": "plain"
+  },
+  "mill_spin": {
+   "friction": "0.2 N·m",
+   "sound": "plain"
+  }
+ },
+ "camera": {
+  "from": [
+   "-22 deg",
+   "16 deg"
+  ],
+  "at": [
+   0,
+   "-500 mm",
+   "1050 mm"
+  ],
+  "span": "4600 mm"
+ },
+ "scaleProp": false,
+ "actors": {
+  "operator": {
+   "model": "worker",
+   "at": [
+    "2800 mm",
+    "-2380 mm",
+    "0 mm"
+   ],
+   "facing": "90 deg"
+  }
+ },
+ "props": {
+  "kerf_a": {
+   "at": [
+    "-800 mm",
+    "-1400 mm",
+    "850.6 mm"
+   ],
+   "scale": [
+    1,
+    0.001,
+    1
+   ],
+   "shapes": [
+    {
+     "box": [
+      "6 mm",
+      "1650 mm",
+      "1 mm"
+     ],
+     "at": [
+      "0 mm",
+      "825 mm",
+      "0 mm"
+     ],
+     "color": "#4c5052",
+     "ghost": true
+    }
+   ]
+  },
+  "kerf_b": {
+   "at": [
+    "640 mm",
+    "-500 mm",
+    "850.6 mm"
+   ],
+   "scale": [
+    0.001,
+    1,
+    1
+   ],
+   "shapes": [
+    {
+     "box": [
+      "1440 mm",
+      "6 mm",
+      "1 mm"
+     ],
+     "at": [
+      "-720 mm",
+      "0 mm",
+      "0 mm"
+     ],
+     "color": "#4c5052",
+     "ghost": true
+    }
+   ]
+  },
+  "blank": {
+   "at": [
+    "1260 mm",
+    "-560 mm",
+    "865 mm"
+   ],
+   "material": "marble",
+   "shapes": [
+    {
+     "cylinder": [
+      "499 mm",
+      "25.4 mm"
+     ],
+     "at": [
+      "0 mm",
+      "0 mm",
+      "12.7 mm"
+     ],
+     "color": "#f1eee6",
+     "ghost": true
+    }
+   ]
+  },
+  "spray": {
+   "on": "blade_guard",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "tube": [
+      [
+       "-93 mm",
+       "-665 mm",
+       "1136 mm"
+      ],
+      [
+       "-78 mm",
+       "-640 mm",
+       "1104 mm"
+      ],
+      [
+       "-60 mm",
+       "-610 mm",
+       "1086 mm"
+      ]
+     ],
+     "d": [
+      "12 mm",
+      "14 mm",
+      "26 mm"
+     ],
+     "flow": "3 m/s",
+     "finish": "gloss",
+     "color": "#d9eef4",
+     "grain": "9 mm",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "-93 mm",
+       "-365 mm",
+       "1136 mm"
+      ],
+      [
+       "-78 mm",
+       "-390 mm",
+       "1104 mm"
+      ],
+      [
+       "-60 mm",
+       "-420 mm",
+       "1086 mm"
+      ]
+     ],
+     "d": [
+      "12 mm",
+      "14 mm",
+      "26 mm"
+     ],
+     "flow": "3 m/s",
+     "finish": "gloss",
+     "color": "#d9eef4",
+     "grain": "9 mm",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "-57 mm",
+       "-600 mm",
+       "1092 mm"
+      ],
+      [
+       "-57 mm",
+       "-760 mm",
+       "1100 mm"
+      ],
+      [
+       "-57 mm",
+       "-960 mm",
+       "1135 mm"
+      ]
+     ],
+     "d": [
+      "24 mm",
+      "70 mm",
+      "150 mm"
+     ],
+     "flow": "4 m/s",
+     "color": "#f4fafc",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "-57 mm",
+       "-600 mm",
+       "1090 mm"
+      ],
+      [
+       "-40 mm",
+       "-720 mm",
+       "1094 mm"
+      ],
+      [
+       "0 mm",
+       "-860 mm",
+       "1090 mm"
+      ]
+     ],
+     "d": [
+      "16 mm",
+      "24 mm",
+      "40 mm"
+     ],
+     "flow": "4 m/s",
+     "finish": "gloss",
+     "grain": "10 mm",
+     "color": "#e4f2f6",
+     "ghost": true
+    }
+   ]
+  },
+  "coolant": {
+   "on": "mill_spindle",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "tube": [
+      [
+       "337 mm",
+       "-515 mm",
+       "1562 mm"
+      ],
+      [
+       "315 mm",
+       "-515 mm",
+       "1470 mm"
+      ],
+      [
+       "282 mm",
+       "-515 mm",
+       "1382 mm"
+      ]
+     ],
+     "d": [
+      "7 mm",
+      "8 mm",
+      "16 mm"
+     ],
+     "flow": "3 m/s",
+     "finish": "gloss",
+     "color": "#d9eef4",
+     "grain": "7 mm",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "236.5 mm",
+       "-456.978 mm",
+       "1562 mm"
+      ],
+      [
+       "247.5 mm",
+       "-476.03 mm",
+       "1470 mm"
+      ],
+      [
+       "264.0 mm",
+       "-504.608 mm",
+       "1382 mm"
+      ]
+     ],
+     "d": [
+      "7 mm",
+      "8 mm",
+      "16 mm"
+     ],
+     "flow": "3 m/s",
+     "finish": "gloss",
+     "color": "#d9eef4",
+     "grain": "7 mm",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "236.5 mm",
+       "-573.022 mm",
+       "1562 mm"
+      ],
+      [
+       "247.5 mm",
+       "-553.97 mm",
+       "1470 mm"
+      ],
+      [
+       "264.0 mm",
+       "-525.392 mm",
+       "1382 mm"
+      ]
+     ],
+     "d": [
+      "7 mm",
+      "8 mm",
+      "16 mm"
+     ],
+     "flow": "3 m/s",
+     "finish": "gloss",
+     "color": "#d9eef4",
+     "grain": "7 mm",
+     "ghost": true
+    }
+   ]
+  },
+  "display": {
+   "on": "console",
+   "at": [
+    "2800 mm",
+    "-1658 mm",
+    "1395 mm"
+   ],
+   "turn": [
+    "83.2 deg",
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "box": [
+      "430 mm",
+      "400 mm",
+      "3 mm"
+     ],
+     "color": "#0f2e38",
+     "text": "READY",
+     "ink": "#7fe3d0",
+     "ghost": true
+    }
+   ]
+  }
+ },
+ "electronics": {
+  "sensors": {
+   "xs": {
+    "joint": "x_axis"
+   },
+   "ys": {
+    "joint": "y_axis"
+   }
+  },
+  "loop": {
+   "ph": "ph + dt / 1 s * 3.6 * milling",
+   "rad": "min(195, ph * 9)",
+   "xp": "xs / 1 mm",
+   "yp": "ys / 1 mm"
+  },
+  "outputs": [
+   {
+    "motor": "blade_spin",
+    "speed": "500 rpm * saw",
+    "most": "400 N·m"
+   },
+   {
+    "motor": "mill_spin",
+    "speed": "600 rpm * spin",
+    "most": "40 N·m"
+   },
+   {
+    "motor": "x_axis",
+    "when": "milling",
+    "to": "990 mm + 1 mm * rad * cos(ph * 1 rad)",
+    "speed": "2 m/s",
+    "most": "60000 N"
+   },
+   {
+    "motor": "y_axis",
+    "when": "milling",
+    "to": "-45 mm + 1 mm * rad * sin(ph * 1 rad)",
+    "speed": "2 m/s",
+    "most": "60000 N"
+   },
+   {
+    "noise": "whine",
+    "spinSpeed": "1500 rpm * saw",
+    "count": 36,
+    "level": "0.45 * saw"
+   },
+   {
+    "noise": "whine",
+    "spinSpeed": "6000 rpm * spin",
+    "count": 4,
+    "level": "0.25 * spin"
+   },
+   {
+    "noise": "rush",
+    "frequency": "1400 Hz",
+    "level": "0.3 * max(wet, milling)"
+   },
+   {
+    "screen": "display",
+    "text": "X {xp}  Y {yp}"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "title": "Cut and carve",
+   "duration": "29 s",
+   "expect": [],
+   "inputs": [],
+   "steps": [
+    {
+     "t": "0.3 s",
+     "for": "1.5 s",
+     "drive": "y_axis",
+     "to": "-1000 mm",
+     "most": "60000 N",
+     "button": "Run the program",
+     "restarts": true
+    },
+    {
+     "t": "0.3 s",
+     "for": "1.5 s",
+     "drive": "x_axis",
+     "to": "-743 mm",
+     "most": "60000 N"
+    },
+    {
+     "t": "0.6 s",
+     "for": "0.2 s",
+     "set": "saw",
+     "to": 1
+    },
+    {
+     "t": "1.7 s",
+     "for": "0.2 s",
+     "set": "wet",
+     "to": 1
+    },
+    {
+     "t": "0.8 s",
+     "for": "2.0 s",
+     "camera": {
+      "from": [
+       "-30 deg",
+       "20 deg"
+      ],
+      "at": [
+       "-500 mm",
+       "-900 mm",
+       "950 mm"
+      ],
+      "span": "2300 mm"
+     }
+    },
+    {
+     "t": "1.7 s",
+     "for": "0.3 s",
+     "change": "spray",
+     "opacity": 1
+    },
+    {
+     "t": "1.9 s",
+     "for": "0.8 s",
+     "drive": "saw_lift",
+     "to": "-234 mm",
+     "most": "60000 N"
+    },
+    {
+     "t": "2.8 s",
+     "for": "5.0 s",
+     "drive": "y_axis",
+     "to": "780 mm",
+     "most": "60000 N"
+    },
+    {
+     "t": "2.8 s",
+     "for": "5.0 s",
+     "change": "kerf_a",
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "t": "3.6 s",
+     "for": "4.0 s",
+     "camera": {
+      "from": [
+       "-34 deg",
+       "24 deg"
+      ],
+      "at": [
+       "-500 mm",
+       "-100 mm",
+       "950 mm"
+      ],
+      "span": "2500 mm"
+     }
+    },
+    {
+     "t": "7.9 s",
+     "for": "0.7 s",
+     "drive": "saw_lift",
+     "to": "0 mm",
+     "most": "60000 N"
+    },
+    {
+     "t": "8.6 s",
+     "for": "1.7 s",
+     "drive": "x_axis",
+     "to": "948 mm",
+     "most": "60000 N"
+    },
+    {
+     "t": "8.6 s",
+     "for": "1.7 s",
+     "drive": "y_axis",
+     "to": "-118 mm",
+     "most": "60000 N"
+    },
+    {
+     "t": "8.6 s",
+     "for": "1.5 s",
+     "drive": "saw_rotate",
+     "to": "90 deg",
+     "most": "6000 N·m"
+    },
+    {
+     "t": "8.4 s",
+     "for": "2.0 s",
+     "camera": {
+      "from": [
+       "14 deg",
+       "20 deg"
+      ],
+      "at": [
+       "250 mm",
+       "-500 mm",
+       "1000 mm"
+      ],
+      "span": "2700 mm"
+     }
+    },
+    {
+     "t": "10.4 s",
+     "for": "0.8 s",
+     "drive": "saw_lift",
+     "to": "-234 mm",
+     "most": "60000 N"
+    },
+    {
+     "t": "11.3 s",
+     "for": "4.2 s",
+     "drive": "x_axis",
+     "to": "-492 mm",
+     "most": "60000 N"
+    },
+    {
+     "t": "11.3 s",
+     "for": "4.2 s",
+     "change": "kerf_b",
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "t": "15.6 s",
+     "for": "0.7 s",
+     "drive": "saw_lift",
+     "to": "0 mm",
+     "most": "60000 N"
+    },
+    {
+     "t": "15.6 s",
+     "for": "0.2 s",
+     "set": "saw",
+     "to": 0
+    },
+    {
+     "t": "15.6 s",
+     "for": "0.2 s",
+     "set": "wet",
+     "to": 0
+    },
+    {
+     "t": "15.5 s",
+     "for": "0.3 s",
+     "change": "spray",
+     "opacity": 0
+    },
+    {
+     "t": "16.3 s",
+     "for": "1.6 s",
+     "drive": "x_axis",
+     "to": "990 mm",
+     "most": "60000 N"
+    },
+    {
+     "t": "16.3 s",
+     "for": "1.6 s",
+     "drive": "y_axis",
+     "to": "-45 mm",
+     "most": "60000 N"
+    },
+    {
+     "t": "16.3 s",
+     "for": "1.4 s",
+     "drive": "saw_rotate",
+     "to": "0 deg",
+     "most": "6000 N·m"
+    },
+    {
+     "t": "16.3 s",
+     "for": "1.8 s",
+     "camera": {
+      "from": [
+       "22 deg",
+       "30 deg"
+      ],
+      "at": [
+       "1230 mm",
+       "-560 mm",
+       "950 mm"
+      ],
+      "span": "1500 mm"
+     }
+    },
+    {
+     "t": "17.2 s",
+     "for": "0.2 s",
+     "set": "spin",
+     "to": 1
+    },
+    {
+     "t": "18.0 s",
+     "for": "0.8 s",
+     "drive": "mill_lift",
+     "to": "-486 mm",
+     "most": "60000 N"
+    },
+    {
+     "t": "18.4 s",
+     "for": "0.3 s",
+     "change": "coolant",
+     "opacity": 1
+    },
+    {
+     "t": "18.9 s",
+     "for": "0.2 s",
+     "set": "milling",
+     "to": 1
+    },
+    {
+     "t": "18.9 s",
+     "for": "6.0 s",
+     "drive": "mill_lift",
+     "to": "-503 mm",
+     "most": "60000 N"
+    },
+    {
+     "t": "18.9 s",
+     "for": "6.0 s",
+     "change": "blank",
+     "scale": [
+      1,
+      1,
+      0.02
+     ]
+    },
+    {
+     "t": "25.0 s",
+     "for": "0.2 s",
+     "set": "milling",
+     "to": 0
+    },
+    {
+     "t": "25.0 s",
+     "for": "0.3 s",
+     "change": "coolant",
+     "opacity": 0
+    },
+    {
+     "t": "25.0 s",
+     "for": "0.4 s",
+     "change": "blank",
+     "opacity": 0
+    },
+    {
+     "t": "25.1 s",
+     "for": "0.9 s",
+     "drive": "mill_lift",
+     "to": "0 mm",
+     "most": "60000 N"
+    },
+    {
+     "t": "25.6 s",
+     "for": "0.2 s",
+     "set": "spin",
+     "to": 0
+    },
+    {
+     "t": "26.0 s",
+     "for": "1.8 s",
+     "drive": "x_axis",
+     "to": "0 mm",
+     "most": "60000 N"
+    },
+    {
+     "t": "26.0 s",
+     "for": "1.8 s",
+     "drive": "y_axis",
+     "to": "700 mm",
+     "most": "60000 N"
+    },
+    {
+     "t": "26.4 s",
+     "for": "2.0 s",
+     "camera": {
+      "from": [
+       "-20 deg",
+       "24 deg"
+      ],
+      "at": [
+       0,
+       "-500 mm",
+       "1000 mm"
+      ],
+      "span": "4700 mm"
+     }
+    }
+   ]
+  }
+ ]
+}

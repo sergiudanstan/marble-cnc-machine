@@ -1,0 +1,18 @@
+partdown 3
+part "Slab clamp" {
+  material "4140 steel"
+  color "#f0b323"
+  made by machine then coat
+
+  param reach = 110 mm in 90..120 mm "Clamp length"
+  // Riser
+  sketch post_plan on xy { outline = circle(d: 36 mm, center: [0, 0]) }
+  post = extrude(post_plan, 52 mm)
+  // Clamp arm
+  sketch arm_plan on xy(50.5 mm) { outline = slot(from: [0, 0], to: [reach, 0], width: 44 mm, end_width: 30 mm) }
+  arm = extrude(arm_plan, 16 mm)
+  // Clamp nut
+  sketch nut_plan on xy(65 mm) { outline = ngon(6, across: 30 mm) }
+  nut = extrude(nut_plan, 16 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

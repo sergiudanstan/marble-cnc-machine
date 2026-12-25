@@ -1,0 +1,30 @@
+partdown 3
+part "Saw ram" {
+  material "1018 steel"
+  // rough: estimated, the real part is hollow or bought
+  mass 210 kg
+  color "#1f6f78"
+  made by saw then weld then machine then coat
+
+  param height = 860 mm in 800..900 mm "Ram height"
+  // Square ram
+  sketch ram_plan on xy(1640 mm) { outline = rect(210 mm, 170 mm, center: [-190 mm, -515 mm], corner: 16 mm) }
+  ram = extrude(ram_plan, height)
+  // Guide plate
+  sketch back_plan on xy(1660 mm) { outline = rect(250 mm, 40 mm, center: [-190 mm, -417 mm], corner: 4 mm) }
+  back = extrude(back_plan, 820 mm)
+  // Carriages, lower pair
+  sketch shoes_plan on xy(1690 mm) { outline = rect(56 mm, 58 mm, center: [-270 mm, -390 mm], corner: 4 mm) - rect(35.4 mm, 34.4 mm, center: [-270 mm, -358.3 mm])+rect(56 mm, 58 mm, center: [-110 mm, -390 mm], corner: 4 mm) - rect(35.4 mm, 34.4 mm, center: [-110 mm, -358.3 mm]) }
+  shoes = extrude(shoes_plan, 200 mm)
+  // Carriages, upper pair
+  sketch shoes_b_plan on xy(1990 mm) { outline = rect(56 mm, 58 mm, center: [-270 mm, -390 mm], corner: 4 mm) - rect(35.4 mm, 34.4 mm, center: [-270 mm, -358.3 mm])+rect(56 mm, 58 mm, center: [-110 mm, -390 mm], corner: 4 mm) - rect(35.4 mm, 34.4 mm, center: [-110 mm, -358.3 mm]) }
+  shoes_b = extrude(shoes_b_plan, 200 mm)
+  // Slewing ring seat
+  sketch flange_plan on xy(1622 mm) { outline = circle(d: 260 mm, center: [-190 mm, -515 mm]) }
+  flange = extrude(flange_plan, 20 mm)
+  // Lift motor with brake
+  sketch motor_plan on xy(2498 mm) { outline = rect(130 mm, 130 mm, center: [-190 mm, -515 mm], corner: 14 mm) }
+  motor = extrude(motor_plan, 190 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame up = place(origin: [-190 mm, -515 mm, 1300 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

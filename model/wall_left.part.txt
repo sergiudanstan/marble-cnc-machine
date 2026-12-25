@@ -1,0 +1,29 @@
+partdown 3
+part "Side wall, left" {
+  material "1018 steel"
+  // rough: estimated, the real part is hollow or bought
+  mass 2400 kg
+  color "#e3e6e4"
+  made by saw then weld then machine then coat
+
+  param height = 1450 mm in 1300..1450 mm "Wall height"
+  // Foot flange, grouted to the floor
+  sketch foot_plan on xy { outline = rect(400 mm, 3500 mm, center: [-1860 mm, 0], corner: 20 mm) }
+  foot = extrude(foot_plan, 40 mm)
+  // Box-section wall
+  sketch body_plan on xy { outline = rect(260 mm, 3440 mm, center: [-1850 mm, 0], corner: 12 mm) }
+  body = extrude(body_plan, height)
+  // Machined top plate for the rail
+  sketch cap_plan on xy(1450 mm) { outline = rect(300 mm, 3500 mm, center: [-1850 mm, 0], corner: 8 mm) }
+  cap = extrude(cap_plan, 50 mm)
+  // Outside bays between the stiffeners
+  sketch bays_plan on yz(-1935 mm) { outline = repeat(rect(480 mm, 980 mm, center: [0, 0], corner: 40 mm), at: [[-1330 mm, 820 mm], [-665 mm, 820 mm], [0, 820 mm], [665 mm, 820 mm], [1330 mm, 820 mm]]) }
+  bays = cut(bays_plan, depth: 45 mm)
+  // Stiffener in each bay
+  sketch ribs_plan on yz(-1974 mm) { outline = repeat(rect(24 mm, 1000 mm, center: [0, 0]), at: [[-1330 mm, 820 mm], [-665 mm, 820 mm], [0, 820 mm], [665 mm, 820 mm], [1330 mm, 820 mm]]) }
+  ribs = extrude(ribs_plan, 40 mm)
+  // Anchor bolts
+  sketch anchors_plan on xy(38 mm) { outline = repeat(circle(d: 44 mm), at: [[-2030 mm, -1600 mm], [-2030 mm, -1200 mm], [-2030 mm, -800 mm], [-2030 mm, -400 mm], [-2030 mm, 0], [-2030 mm, 400 mm], [-2030 mm, 800 mm], [-2030 mm, 1200 mm], [-2030 mm, 1600 mm]]) }
+  anchors = extrude(anchors_plan, 34 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

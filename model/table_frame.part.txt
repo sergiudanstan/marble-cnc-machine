@@ -1,0 +1,23 @@
+partdown 3
+part "Table frame" {
+  material "1018 steel"
+  // rough: estimated, the real part is hollow or bought
+  mass 900 kg
+  color "#3a444d"
+  made by saw then weld then coat
+
+  param width = 2900 mm in 2700..2900 mm "Frame width"
+  // Feet
+  sketch feet_plan on xy { outline = repeat(rect(220 mm, 220 mm, center: [0, 0], corner: 10 mm), at: [[-1340 mm, -1330 mm], [-1340 mm, 230 mm], [0, -1330 mm], [0, 230 mm], [1340 mm, -1330 mm], [1340 mm, 230 mm]]) }
+  feet = extrude(feet_plan, 24 mm)
+  // Legs
+  sketch legs_plan on xy(20 mm) { outline = repeat(rect(140 mm, 140 mm, center: [0, 0], corner: 10 mm), at: [[-1340 mm, -1330 mm], [-1340 mm, 230 mm], [0, -1330 mm], [0, 230 mm], [1340 mm, -1330 mm], [1340 mm, 230 mm]]) }
+  legs = extrude(legs_plan, 560 mm)
+  // Top frame
+  sketch rails_top_plan on xy(560 mm) { outline = rect(width, 1720 mm, center: [0, -550 mm]) - repeat(rect(1200 mm, 1440 mm, center: [0, 0]), at: [[-670 mm, -550 mm], [670 mm, -550 mm]]) }
+  rails_top = extrude(rails_top_plan, 150 mm)
+  // Lower frame
+  sketch rails_low_plan on xy(180 mm) { outline = rect(2800 mm, 1660 mm, center: [0, -550 mm]) - rect(2600 mm, 1470 mm, center: [0, -550 mm]) }
+  rails_low = extrude(rails_low_plan, 80 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

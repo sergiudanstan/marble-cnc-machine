@@ -1,0 +1,46 @@
+partdown 3
+part "Bridge beam" {
+  material "1018 steel"
+  // rough: estimated, the real part is hollow or bought
+  mass 1850 kg
+  color "#1f6f78"
+  made by saw then weld then machine then coat
+
+  param depth = 440 mm in 400..440 mm "Beam depth"
+  // Closed box beam
+  sketch beam_plan on yz(-2000 mm) { outline = rect(depth, 480 mm, center: [0, 1940 mm], corner: 18 mm) }
+  beam = extrude(beam_plan, 4000 mm)
+  // End truck across the rail
+  sketch truck_left_plan on xy(1592 mm) { outline = rect(300 mm, 900 mm, center: [-1850 mm, 0], corner: 14 mm) }
+  truck_left = extrude(truck_left_plan, 108 mm)
+  // End truck across the rail
+  sketch truck_right_plan on xy(1592 mm) { outline = rect(300 mm, 900 mm, center: [1850 mm, 0], corner: 14 mm) }
+  truck_right = extrude(truck_right_plan, 108 mm)
+  // Gusset, left truck
+  sketch gussets_plan on yz(-1990 mm) { outline = polygon([[-430 mm, 1690 mm], [430 mm, 1690 mm], [215 mm, 2050 mm], [-222 mm, 1860 mm]]) }
+  gussets = extrude(gussets_plan, 24 mm)
+  // Gusset, right truck
+  sketch gussets_b_plan on yz(1966 mm) { outline = polygon([[-430 mm, 1690 mm], [430 mm, 1690 mm], [215 mm, 2050 mm], [-222 mm, 1860 mm]]) }
+  gussets_b = extrude(gussets_b_plan, 24 mm)
+  // Machined pads for the saddle rails
+  sketch rail_pad_low_plan on xz(215 mm) { outline = rect(3400 mm, 60 mm, center: [0, 1760 mm], corner: 4 mm) }
+  rail_pad_low = extrude(rail_pad_low_plan, 17 mm)
+  sketch rail_pad_high_plan on xz(215 mm) { outline = rect(3400 mm, 60 mm, center: [0, 2120 mm], corner: 4 mm) }
+  rail_pad_high = extrude(rail_pad_high_plan, 17 mm)
+  // Rear access pockets
+  sketch rear_pockets_plan on xz(-190 mm) { outline = repeat(rect(420 mm, 250 mm, center: [0, 0], corner: 60 mm), at: [[-1500 mm, 1940 mm], [-900 mm, 1940 mm], [-300 mm, 1940 mm], [300 mm, 1940 mm], [900 mm, 1940 mm], [1500 mm, 1940 mm]]) }
+  rear_pockets = cut(rear_pockets_plan, depth: 30 mm)
+  // Cable tray on top of the beam
+  sketch tray_plan on xy(2178 mm) { outline = rect(3800 mm, 220 mm, center: [0, 90 mm]) }
+  tray = extrude(tray_plan, 12 mm)
+  sketch tray_lip_plan on xz(-200 mm) { outline = rect(3800 mm, 77 mm, center: [0, 2223.5 mm]) }
+  tray_lip = extrude(tray_lip_plan, 8 mm)
+  sketch tray_lip_b_plan on xz(12 mm) { outline = rect(3800 mm, 77 mm, center: [0, 2223.5 mm]) }
+  tray_lip_b = extrude(tray_lip_b_plan, 8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame along = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame ax = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame screw = place(origin: [0, -275 mm, 1940 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame pin_left = place(origin: [-2091 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin_right = place(origin: [2091 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

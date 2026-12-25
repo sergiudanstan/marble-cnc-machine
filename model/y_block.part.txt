@@ -1,0 +1,12 @@
+partdown 3
+part "Rail carriage, size 55" {
+  material "4140 steel"
+  color "#6d7880"
+  bought
+
+  param length = 180 mm in 160..200 mm "Carriage length"
+  // Body with a running slot
+  sketch block_plan on xz { outline = polygon([[-68 mm, 16 mm], [68 mm, 16 mm], [68 mm, 92 mm], [-68 mm, 92 mm]], corner: 6 mm) - rect(56 mm, 46.5 mm, center: [0, 33.25 mm]) }
+  block = extrude(block_plan, length)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

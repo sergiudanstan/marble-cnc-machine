@@ -1,0 +1,17 @@
+partdown 3
+part "Emergency stop" {
+  material "ABS"
+  color "#cf2e2e"
+  bought
+
+  param d = 60 mm in 50..60 mm "Head diameter"
+  // Stem
+  frame stem_face = place(origin: [2800 mm, -1775 mm, 1100 mm], z: [0, -0.3085, 0.9512], x: [1, 0, 0])
+  sketch stem_plan on stem_face { outline = repeat(circle(d: 34 mm), at: [[180 mm, -60 mm]]) }
+  stem = extrude(stem_plan, 26 mm)
+  // Mushroom head
+  frame top_face = place(origin: [2800 mm, -1782.7 mm, 1123.8 mm], z: [0, -0.3085, 0.9512], x: [1, 0, 0])
+  sketch mush_plan on top_face { outline = circle(d: d, center: [180 mm, -60 mm]) }
+  mushroom = extrude(mush_plan, 18 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

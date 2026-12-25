@@ -1,0 +1,31 @@
+partdown 3
+part "Carved rosette block" {
+  material "Marble" (density: 2700 kg/m3)
+  color "#f1eee6"
+  made by machine then grind
+
+  param side = 560 mm in 540..560 mm "Block side"
+  // Block
+  sketch block_plan on xy { outline = rect(side, side, corner: 8 mm) }
+  block = extrude(block_plan, 90 mm)
+  // Sunken field
+  sketch field_plan on xy(91 mm) { outline = circle(d: 500 mm, center: [0, 0]) }
+  field = cut(field_plan, depth: 26 mm)
+  // Outer moulding
+  sketch ring_a_plan on xy(60 mm) { outline = circle(d: 470 mm, center: [0, 0]) - circle(d: 430 mm, center: [0, 0]) }
+  ring_a = extrude(ring_a_plan, 20 mm)
+  // Back leaves
+  sketch leaves_plan on xy(60 mm) { outline = turn(spin(slot(from: [77.9 mm, 0], to: [168.1 mm, 0], width: 34.1 mm, end_width: 62 mm), count: 12), 15 deg) }
+  leaves = extrude(leaves_plan, 10 mm)
+  // Front petals
+  sketch petals_plan on xy(60 mm) { outline = spin(slot(from: [76 mm, 0], to: [164 mm, 0], width: 40.7 mm, end_width: 74 mm), count: 12) }
+  petals = extrude(petals_plan, 18 mm)
+  // Inner petals
+  sketch petals_in_plan on xy(60 mm) { outline = spin(slot(from: [44.84 mm, 0], to: [96.76 mm, 0], width: 24.2 mm, end_width: 44 mm), count: 8) }
+  petals_in = extrude(petals_in_plan, 26 mm)
+  sketch bud_plan on xz { outline = path([0, 60 mm], line([42 mm, 60 mm]), line([42 mm, 72 mm]), arc([0, 88 mm], radius: 63.125 mm, way: ccw)) }
+  // Rounded bud in the middle
+  bud = revolve(bud_plan, axis: y)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

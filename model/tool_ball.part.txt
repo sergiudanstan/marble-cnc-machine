@@ -1,0 +1,20 @@
+partdown 3
+part "Ball cutter, 16 mm" {
+  material "4140 steel"
+  color "#c9a24a"
+  bought
+
+  param reach = 160 mm in 150..170 mm "Tool length"
+  // Taper holder, ISO 40
+  sketch holder_plan on xy(-44 mm) { outline = circle(d: 62 mm, center: [0, 0]) }
+  holder = extrude(holder_plan, 44 mm)
+  sketch collar_plan on xy(-74 mm) { outline = circle(d: 46 mm, center: [0, 0]) }
+  collar = extrude(collar_plan, 32 mm)
+  sketch shank_plan on xy(-142 mm) { outline = circle(d: 14 mm, center: [0, 0]) }
+  shank = extrude(shank_plan, 70 mm)
+  // Diamond cutter
+  sketch cutter_plan on xy(-160 mm) { outline = circle(d: 16 mm, center: [0, 0]) }
+  cutter = extrude(cutter_plan, 44 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame ax = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

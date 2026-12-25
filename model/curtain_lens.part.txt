@@ -1,0 +1,15 @@
+partdown 3
+part "Light curtain windows" {
+  material "Polycarbonate" (density: 1200 kg/m3)
+  color "#7a1f2b"
+  bought
+
+  param length = 1500 mm in 1300..1500 mm "Sensing height"
+  // Left window
+  sketch left_lens_plan on xy(180 mm) { outline = rect(6 mm, 40 mm, center: [-2172 mm, -1980 mm]) }
+  left_lens = extrude(left_lens_plan, length)
+  // Right window
+  sketch right_lens_plan on xy(180 mm) { outline = rect(6 mm, 40 mm, center: [2172 mm, -1980 mm]) }
+  right_lens = extrude(right_lens_plan, length)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,28 @@
+partdown 3
+part "Diamond blade, 500 mm" {
+  material "4140 steel"
+  color "#aab2b8"
+  bought
+
+  param d = 500 mm in 400..500 mm "Blade diameter"
+  // Steel core
+  sketch core_plan on yz(-59 mm) { outline = circle(d: d - 16 mm, center: [-515 mm, 1300 mm]) }
+  core = extrude(core_plan, 4 mm)
+  // Diamond segments
+  sketch segments_plan on yz(-60 mm) { outline = (circle(d: d, center: [-515 mm, 1300 mm]) - circle(d: d - 24 mm, center: [-515 mm, 1300 mm])) - repeat(rect(5 mm, 5 mm), at: ring(center: [-515 mm, 1300 mm], d: d - 4 mm, count: 36)) }
+  segments = extrude(segments_plan, 6 mm)
+  // Inner flange
+  sketch flange_plan on yz(-91 mm) { outline = circle(d: 100 mm, center: [-515 mm, 1300 mm]) }
+  flange = extrude(flange_plan, 32 mm)
+  // Outer flange
+  sketch flange_out_plan on yz(-55.5 mm) { outline = circle(d: 100 mm, center: [-515 mm, 1300 mm]) }
+  flange_out = extrude(flange_out_plan, 14 mm)
+  // Clamp nut
+  sketch nut_plan on yz(-42 mm) { outline = move(ngon(6, across: 46 mm), by: [-515 mm, 1300 mm]) }
+  nut = extrude(nut_plan, 14 mm)
+  // Cooling holes
+  sketch cooling_slots_plan on yz(-54 mm) { outline = repeat(circle(d: 22 mm), at: ring(center: [-515 mm, 1300 mm], d: 380 mm, count: 8)) }
+  cooling_slots = cut(cooling_slots_plan, depth: 8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame ax = place(origin: [-190 mm, -515 mm, 1300 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

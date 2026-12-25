@@ -1,0 +1,13 @@
+partdown 3
+part "Push buttons" {
+  material "ABS"
+  color "#3c9d5b"
+  bought
+
+  param h = 14 mm in 10..16 mm "Button height"
+  // Function buttons
+  frame keys_face = place(origin: [2800 mm, -1775 mm, 1100 mm], z: [0, -0.3085, 0.9512], x: [1, 0, 0])
+  sketch keys_plan on keys_face { outline = repeat(circle(d: 26 mm), at: [[-200 mm, -90 mm], [-150 mm, -90 mm], [-100 mm, -90 mm], [-50 mm, -90 mm], [0, -90 mm], [-200 mm, -30 mm], [-150 mm, -30 mm], [-100 mm, -30 mm], [-50 mm, -30 mm], [0, -30 mm]]) }
+  keys = extrude(keys_plan, 14 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

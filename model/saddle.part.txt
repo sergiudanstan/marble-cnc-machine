@@ -1,0 +1,35 @@
+partdown 3
+part "Saddle" {
+  material "1018 steel"
+  // rough: estimated, the real part is hollow or bought
+  mass 230 kg
+  color "#e3e6e4"
+  made by saw then weld then machine then coat
+
+  param width = 860 mm in 820..860 mm "Saddle width"
+  // Machined plate in front of the bridge
+  sketch plate_plan on xz(312 mm) { outline = rect(width, 560 mm, center: [0, 1940 mm], corner: 16 mm) }
+  plate = extrude(plate_plan, 34 mm)
+  // Rail carriages
+  sketch blocks_plan on xz(240 mm) { outline = rect(130 mm, 96 mm, center: [-330 mm, 1760 mm], corner: 6 mm)+rect(130 mm, 96 mm, center: [-330 mm, 2120 mm], corner: 6 mm)+rect(130 mm, 96 mm, center: [330 mm, 1760 mm], corner: 6 mm)+rect(130 mm, 96 mm, center: [330 mm, 2120 mm], corner: 6 mm) }
+  blocks = extrude(blocks_plan, 73 mm)
+  // Running slots for the rails
+  sketch slots_plan on yz(420 mm) { outline = rect(47.4 mm, 45.4 mm, center: [-255 mm, 1760 mm])+rect(47.4 mm, 45.4 mm, center: [-255 mm, 2120 mm]) }
+  slots = cut(slots_plan, depth: 840 mm)
+  // Ball nut housing
+  sketch nut_plan on xz(230 mm) { outline = rect(150 mm, 120 mm, center: [0, 1940 mm], corner: 10 mm) }
+  nut = extrude(nut_plan, 84 mm)
+  // Clearance on the screw
+  sketch nut_bore_plan on yz(90 mm) { outline = circle(d: 52 mm, center: [-275 mm, 1940 mm]) }
+  nut_bore = cut(nut_bore_plan, depth: 180 mm)
+  // Rails for the saw ram
+  sketch saw_rails_plan on xz(344 mm) { outline = repeat(rect(34 mm, 560 mm, center: [0, 0]), at: [[-270 mm, 1940 mm], [-110 mm, 1940 mm]]) }
+  saw_rails = extrude(saw_rails_plan, 30 mm)
+  // Rails for the milling ram
+  sketch mill_rails_plan on xz(344 mm) { outline = repeat(rect(28 mm, 560 mm, center: [0, 0]), at: [[210 mm, 1940 mm], [330 mm, 1940 mm]]) }
+  mill_rails = extrude(mill_rails_plan, 30 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame ax = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame saw = place(origin: [-190 mm, -515 mm, 1300 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame mill = place(origin: [270 mm, -470 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

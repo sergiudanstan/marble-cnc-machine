@@ -1,0 +1,20 @@
+partdown 3
+part "Core drill, 35 mm" {
+  material "4140 steel"
+  color "#7d8890"
+  bought
+
+  param reach = 150 mm in 140..160 mm "Tool length"
+  // Taper holder, ISO 40
+  sketch holder_plan on xy(-44 mm) { outline = circle(d: 62 mm, center: [0, 0]) }
+  holder = extrude(holder_plan, 44 mm)
+  sketch collar_plan on xy(-74 mm) { outline = circle(d: 46 mm, center: [0, 0]) }
+  collar = extrude(collar_plan, 32 mm)
+  sketch shank_plan on xy(-132 mm) { outline = circle(d: 24.5 mm, center: [0, 0]) }
+  shank = extrude(shank_plan, 60 mm)
+  // Diamond cutter
+  sketch cutter_plan on xy(-150 mm) { outline = circle(d: 35 mm, center: [0, 0]) }
+  cutter = extrude(cutter_plan, 44 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame ax = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

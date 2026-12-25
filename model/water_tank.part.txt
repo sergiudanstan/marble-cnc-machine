@@ -1,0 +1,23 @@
+partdown 3
+part "Water recycling tank" {
+  material "304 stainless"
+  // rough: estimated, the real part is hollow or bought
+  mass 190 kg
+  color "#c6cbce"
+  made by laser then weld
+
+  param length = 1300 mm in 1200..1300 mm "Tank length"
+  // Feet
+  sketch feet_plan on xy { outline = repeat(rect(120 mm, 120 mm, center: [0, 0], corner: 8 mm), at: [[-3250 mm, 700 mm], [-3250 mm, 1600 mm], [-2700 mm, 700 mm], [-2700 mm, 1600 mm]]) }
+  feet = extrude(feet_plan, 110 mm)
+  // Tank
+  sketch tank_plan on xy(100 mm) { outline = rect(700 mm, length, center: [-2975 mm, 1150 mm], corner: 30 mm) }
+  tank = extrude(tank_plan, 900 mm)
+  // Three settling bays
+  sketch bays_plan on xy(1001 mm) { outline = repeat(rect(640 mm, 380 mm, center: [0, 0], corner: 20 mm), at: [[-2975 mm, 735 mm], [-2975 mm, 1150 mm], [-2975 mm, 1565 mm]]) }
+  bays = cut(bays_plan, depth: 860 mm)
+  // Overflow weirs
+  sketch weirs_plan on xy(1001 mm) { outline = repeat(rect(400 mm, 60 mm, center: [0, 0]), at: [[-2975 mm, 943 mm], [-2975 mm, 1357 mm]]) }
+  weirs = cut(weirs_plan, depth: 120 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Rubber mat" {
+  material "Natural rubber" (density: 1100 kg/m3)
+  color "#4a4f52"
+  made by cut
+
+  param thick = 20 mm in 15..20 mm "Mat thickness"
+  // Sacrificial mat, the blade cuts 4 mm into it
+  sketch mat_plan on xy(800 mm) { outline = rect(2060 mm, 1600 mm, center: [-415 mm, -570 mm]) }
+  mat = extrude(mat_plan, thick)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Signal tower" {
+  material "ABS"
+  color "#d9dcdd"
+  bought
+
+  param pole = 260 mm in 200..300 mm "Pole height"
+  // Pole
+  sketch stem_plan on xy(1998 mm) { outline = circle(d: 24 mm, center: [2620 mm, 1120 mm]) }
+  stem = extrude(stem_plan, pole)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,21 @@
+partdown 3
+part "Water basin" {
+  material "304 stainless"
+  color "#c6cbce"
+  made by laser then bend then weld
+
+  param rim = 60 mm in 50..60 mm "Rim height"
+  // Tray under the whole table
+  sketch tray_plan on xy(712 mm) { outline = rect(3270 mm, 1960 mm, center: [0, -545 mm], corner: 30 mm) }
+  tray = extrude(tray_plan, rim)
+  // Inside of the tray
+  sketch well_plan on xy(773 mm) { outline = rect(3254 mm, 1944 mm, center: [0, -545 mm], corner: 26 mm) }
+  well = cut(well_plan, depth: 53 mm)
+  // Drain
+  sketch outlet_plan on xy(640 mm) { outline = circle(d: 110 mm, center: [-1560 mm, 250 mm]) }
+  outlet = extrude(outlet_plan, 76 mm)
+  // Drain bore
+  sketch outlet_bore_plan on xy(722 mm) { outline = circle(d: 96 mm, center: [-1560 mm, 250 mm]) }
+  outlet_bore = cut(outlet_bore_plan, depth: 83 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

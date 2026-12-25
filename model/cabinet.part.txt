@@ -1,0 +1,29 @@
+partdown 3
+part "Electrical cabinet" {
+  material "1018 steel"
+  // rough: estimated, the real part is hollow or bought
+  mass 420 kg
+  color "#e3e6e4"
+  bought
+
+  param height = 1900 mm in 1800..2000 mm "Cabinet height"
+  // Plinth
+  sketch plinth_plan on xy { outline = rect(1180 mm, 480 mm, center: [3150 mm, 1300 mm]) }
+  plinth = extrude(plinth_plan, 100 mm)
+  // Cabinet
+  sketch body_plan on xy(98 mm) { outline = rect(1200 mm, 500 mm, center: [3150 mm, 1300 mm], corner: 6 mm) }
+  body = extrude(body_plan, height)
+  // Doors
+  sketch doors_plan on xz(-1051 mm) { outline = repeat(rect(580 mm, 1780 mm, center: [0, 0], corner: 6 mm), at: [[2853 mm, 1040 mm], [3447 mm, 1040 mm]]) }
+  doors = extrude(doors_plan, 18 mm)
+  // Handles
+  sketch handles_plan on xz(-1034 mm) { outline = repeat(rect(26 mm, 180 mm, center: [0, 0], corner: 8 mm), at: [[3100 mm, 1040 mm], [3200 mm, 1040 mm]]) }
+  handles = extrude(handles_plan, 30 mm)
+  // Vents
+  sketch vents_plan on xz(-1033 mm) { outline = repeat(rect(300 mm, 12 mm, center: [0, 0], corner: 4 mm), at: [[2853 mm, 300 mm], [2853 mm, 330 mm], [2853 mm, 360 mm], [2853 mm, 390 mm], [2853 mm, 420 mm], [2853 mm, 450 mm], [2853 mm, 480 mm], [3447 mm, 300 mm], [3447 mm, 330 mm], [3447 mm, 360 mm], [3447 mm, 390 mm], [3447 mm, 420 mm], [3447 mm, 450 mm], [3447 mm, 480 mm]]) }
+  vents = cut(vents_plan, depth: 10 mm)
+  // Cabinet cooler
+  sketch cooler_plan on xy(1996 mm) { outline = rect(600 mm, 400 mm, center: [3150 mm, 1300 mm], corner: 10 mm) }
+  cooler = extrude(cooler_plan, 260 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

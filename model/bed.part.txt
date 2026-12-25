@@ -1,0 +1,21 @@
+partdown 3
+part "Slab bed" {
+  material "6061-T6"
+  color "#b9bfc4"
+  made by machine
+
+  param thick = 40 mm in 30..40 mm "Bed thickness"
+  // Bearers in the tray
+  sketch pads_plan on xy(720 mm) { outline = repeat(rect(2860 mm, 90 mm, center: [0, 0]), at: [[0, -1300 mm], [0, -920 mm], [0, -550 mm], [0, -180 mm], [0, 200 mm]]) }
+  pads = extrude(pads_plan, 43 mm)
+  // Bed plate
+  sketch plate_plan on xy(760 mm) { outline = rect(3100 mm, 1800 mm, center: [0, -550 mm], corner: 14 mm) }
+  plate = extrude(plate_plan, thick)
+  // Clamp slots
+  sketch slots_plan on xy(801 mm) { outline = repeat(rect(3110 mm, 14 mm, center: [0, 0]), at: [[0, -1350 mm], [0, -1190 mm], [0, -1030 mm], [0, -870 mm], [0, -710 mm], [0, -550 mm], [0, -390 mm], [0, -230 mm], [0, -70 mm], [0, 90 mm], [0, 250 mm]]) }
+  slots = cut(slots_plan, depth: 19 mm)
+  // Drain grooves
+  sketch drains_plan on xy(801 mm) { outline = repeat(rect(10 mm, 1810 mm, center: [0, 0]), at: [[-1400 mm, -550 mm], [-1000 mm, -550 mm], [-600 mm, -550 mm], [-200 mm, -550 mm], [200 mm, -550 mm], [600 mm, -550 mm], [1000 mm, -550 mm], [1400 mm, -550 mm]]) }
+  drains = cut(drains_plan, depth: 13 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

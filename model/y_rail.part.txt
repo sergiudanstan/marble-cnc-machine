@@ -1,0 +1,13 @@
+partdown 3
+part "Bridge rail, size 55" {
+  material "4140 steel"
+  color "#dfe3e6"
+  bought
+
+  param length = 3300 mm in 3000..3400 mm "Rail length"
+  // Profiled rail
+  sketch rail_plan on xz { outline = polygon([[-26 mm, 0], [26 mm, 0], [26 mm, 18 mm], [19 mm, 26 mm], [19 mm, 34 mm], [26 mm, 42 mm], [26 mm, 54 mm], [-26 mm, 54 mm], [-26 mm, 42 mm], [-19 mm, 34 mm], [-19 mm, 26 mm], [-26 mm, 18 mm]]) }
+  rail = extrude(rail_plan, length)
+  bolts = hole(rail.top, at: row(from: [0, -60 mm], to: [0, -3240 mm], count: 28), d: 14 mm, counterbore_d: 22 mm, counterbore_depth: 14 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

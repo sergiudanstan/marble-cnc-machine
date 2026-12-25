@@ -1,0 +1,26 @@
+partdown 3
+part "Water pump" {
+  material "Cast iron" (density: 4500 kg/m3)
+  // rough: estimated, the real part is hollow or bought
+  mass 62 kg
+  color "#2f6fa8"
+  bought
+
+  param d = 200 mm in 180..200 mm "Pump diameter"
+  // Base
+  sketch base_plan on xy { outline = rect(300 mm, 420 mm, center: [-2975 mm, 270 mm], corner: 12 mm) }
+  base = extrude(base_plan, 40 mm)
+  // Stand
+  sketch stand_plan on xy(36 mm) { outline = rect(140 mm, 300 mm, center: [-2975 mm, 300 mm]) }
+  stand = extrude(stand_plan, 80 mm)
+  // Motor
+  sketch motor_plan on xz(-430 mm) { outline = circle(d: d, center: [-2975 mm, 210 mm]) }
+  motor = extrude(motor_plan, 260 mm)
+  // Pump casing
+  sketch volute_plan on xz(-172 mm) { outline = circle(d: 260 mm, center: [-2975 mm, 210 mm]) }
+  volute = extrude(volute_plan, 70 mm)
+  // Outlet
+  sketch outlet_plan on xy(300 mm) { outline = circle(d: 70 mm, center: [-2975 mm, 137 mm]) }
+  outlet = extrude(outlet_plan, 160 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,18 @@
+partdown 3
+part "Rear splash wall" {
+  material "304 stainless"
+  color "#c6cbce"
+  made by laser then bend then weld
+
+  param height = 1980 mm in 1800..2000 mm "Wall height"
+  // Posts
+  sketch posts_plan on xy { outline = repeat(rect(60 mm, 60 mm, center: [0, 0], corner: 6 mm), at: [[-2390 mm, 1900 mm], [-1195 mm, 1900 mm], [0, 1900 mm], [1195 mm, 1900 mm], [2390 mm, 1900 mm]]) }
+  posts = extrude(posts_plan, height)
+  // Sheet
+  sketch sheet_plan on xy(80 mm) { outline = rect(4840 mm, 6 mm, center: [0, 1868 mm]) }
+  sheet = extrude(sheet_plan, 1880 mm)
+  // Pressed stiffeners
+  sketch swages_plan on xz(-1866 mm) { outline = repeat(rect(1080 mm, 30 mm, center: [0, 0], corner: 8 mm), at: [[-1792 mm, 500 mm], [-1792 mm, 1000 mm], [-1792 mm, 1500 mm], [-597 mm, 500 mm], [-597 mm, 1000 mm], [-597 mm, 1500 mm], [597 mm, 500 mm], [597 mm, 1000 mm], [597 mm, 1500 mm], [1792 mm, 500 mm], [1792 mm, 1000 mm], [1792 mm, 1500 mm]]) }
+  swages = extrude(swages_plan, 10 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

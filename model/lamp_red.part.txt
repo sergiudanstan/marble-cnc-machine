@@ -1,0 +1,12 @@
+partdown 3
+part "Lamp red" {
+  material "Polycarbonate" (density: 1200 kg/m3)
+  color "#d8322d"
+  bought
+
+  param d = 64 mm in 50..70 mm "Lamp diameter"
+  // Lamp
+  sketch lamp_plan on xy(2382 mm) { outline = circle(d: d, center: [2620 mm, 1120 mm]) }
+  lamp = extrude(lamp_plan, 60 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

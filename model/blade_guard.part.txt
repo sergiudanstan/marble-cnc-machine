@@ -1,0 +1,32 @@
+partdown 3
+part "Blade guard" {
+  material "304 stainless"
+  // rough: estimated, the real part is hollow or bought
+  mass 16 kg
+  color "#f0b323"
+  made by laser then bend then weld then coat
+
+  param width = 70 mm in 68..74 mm "Guard width"
+  // Covers the top and both sides
+  sketch shell_plan on yz(-88 mm) { outline = path([-755.175 mm, 1160 mm], line([-274.825 mm, 1160 mm]), arc([-755.175 mm, 1160 mm], through: [-515 mm, 1578 mm])) }
+  shell = extrude(shell_plan, width)
+  // Room for the blade
+  sketch inside_plan on yz(-24 mm) { outline = circle(d: 540 mm, center: [-515 mm, 1300 mm]) }
+  inside = cut(inside_plan, depth: 58 mm)
+  // Spindle nose passes through
+  sketch hub_hole_plan on yz(-80 mm) { outline = circle(d: 128 mm, center: [-515 mm, 1300 mm]) }
+  hub_hole = cut(hub_hole_plan, depth: 12 mm)
+  // Water pipe, front
+  sketch nozzle_front_plan on xy(1136 mm) { outline = circle(d: 22 mm, center: [-93 mm, -665 mm]) }
+  nozzle_front = extrude(nozzle_front_plan, 79 mm)
+  // Water pipe, rear
+  sketch nozzle_rear_plan on xy(1136 mm) { outline = circle(d: 22 mm, center: [-93 mm, -365 mm]) }
+  nozzle_rear = extrude(nozzle_rear_plan, 79 mm)
+  // Water bar
+  sketch water_bar_plan on xz(365 mm) { outline = circle(d: 22 mm, center: [-93 mm, 1206 mm]) }
+  water_bar = extrude(water_bar_plan, 300 mm)
+  // Flange cover ring
+  sketch window_ring_plan on yz(-19 mm) { outline = circle(d: 150 mm, center: [-515 mm, 1300 mm]) - circle(d: 110 mm, center: [-515 mm, 1300 mm]) }
+  window_ring = extrude(window_ring_plan, 6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

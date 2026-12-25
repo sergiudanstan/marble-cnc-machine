@@ -1,0 +1,24 @@
+partdown 3
+part "Bridge drive, left" {
+  material "Cast iron" (density: 4500 kg/m3)
+  // rough: estimated, the real part is hollow or bought
+  mass 38 kg
+  color "#2a2e33"
+  bought
+
+  param motor_h = 250 mm in 220..260 mm "Motor height"
+  // Bracket on the end truck
+  sketch bracket_plan on xy(1600 mm) { outline = rect(160 mm, 160 mm, center: [-2080 mm, 0], corner: 8 mm) }
+  bracket = extrude(bracket_plan, 30 mm)
+  // Planetary gearbox
+  sketch gearbox_plan on xy(1628 mm) { outline = rect(130 mm, 130 mm, center: [-2091 mm, 0], corner: 12 mm) }
+  gearbox = extrude(gearbox_plan, 112 mm)
+  // Servo motor
+  sketch motor_plan on xy(1738 mm) { outline = rect(120 mm, 120 mm, center: [-2091 mm, 0], corner: 14 mm) }
+  motor = extrude(motor_plan, motor_h)
+  // Output bearing
+  sketch snout_plan on xy(1560 mm) { outline = circle(d: 70 mm, center: [-2091 mm, 0]) }
+  snout = extrude(snout_plan, 42 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame ax = place(origin: [-2091 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

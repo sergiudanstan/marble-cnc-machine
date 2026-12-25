@@ -1,0 +1,13 @@
+partdown 3
+part "Saddle rail, size 45" {
+  material "4140 steel"
+  color "#dfe3e6"
+  bought
+
+  param length = 3380 mm in 3200..3380 mm "Rail length"
+  // Profiled rail
+  sketch rail_plan on yz(-1690 mm) { outline = polygon([[0, -22 mm], [0, 22 mm], [-15 mm, 22 mm], [-22 mm, 16 mm], [-29 mm, 16 mm], [-35 mm, 22 mm], [-46 mm, 22 mm], [-46 mm, -22 mm], [-35 mm, -22 mm], [-29 mm, -16 mm], [-22 mm, -16 mm], [-15 mm, -22 mm]]) }
+  rail = extrude(rail_plan, length)
+  bolts = hole(rail.front, at: row(from: [-1640 mm, 0], to: [1640 mm, 0], count: 32), d: 12 mm, counterbore_d: 19 mm, counterbore_depth: 12 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

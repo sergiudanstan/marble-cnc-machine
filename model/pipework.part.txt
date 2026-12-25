@@ -1,0 +1,16 @@
+partdown 3
+part "Water pipes" {
+  material "304 stainless"
+  color "#dfe3e6"
+  made by saw then weld
+
+  param d = 60 mm in 50..60 mm "Pipe diameter"
+  // Pressure pipe from the pump to the bridge feed point
+  supply = tube(along: [[-2975 mm, 137 mm, 460 mm], [-2975 mm, 137 mm, 2100 mm], [-2500 mm, 137 mm, 2100 mm]], d: d, bend: 90 mm)
+  // Post under the feed point
+  sketch post_plan on xy { outline = circle(d: 60 mm, center: [-2500 mm, 137 mm]) }
+  post = extrude(post_plan, 2140 mm)
+  sketch post_foot_plan on xy { outline = circle(d: 160 mm, center: [-2500 mm, 137 mm]) }
+  post_foot = extrude(post_foot_plan, 14 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
