@@ -6,6 +6,8 @@
 
 Bridge saw and milling centre for stone slabs. A tilting, rotating 500 mm diamond blade and a separate milling head share one bridge, so the same machine cuts slabs to size and carves relief.
 
+**[Film (MP4)](https://github.com/sergiudanstan/marble-cnc-machine/releases/download/film-1/marble-cnc-machine.mp4)**, recorded from the interactive simulation.
+
 ![Views](images/views.png)
 
 ## Main data
