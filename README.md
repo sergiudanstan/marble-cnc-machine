@@ -6,7 +6,7 @@
 
 Bridge saw and milling centre for stone slabs. A tilting, rotating 500 mm diamond blade and a separate milling head share one bridge, so the same machine cuts slabs to size and carves relief.
 
-**[Film (MP4)](https://github.com/sergiudanstan/marble-cnc-machine/releases/download/film-2/marble-cnc-machine.mp4)**, rendered with a path tracer. It shows the program with an extra tilt of the blade.
+**[Film (MP4)](film/marble-cnc-machine.mp4)**, rendered with a path tracer. It shows the program with an extra tilt of the blade.
 
 ![Views](images/views.png)
 
@@ -52,4 +52,5 @@ Not checked: strength, stiffness, vibration, welds, bolts, anchoring, cutting fo
 ## Files
 
 - `marble-cnc-machine.step`: full assembly, in mm
+- `film/`: the film of the repaired machine
 - `model/`: parametric Partdown source (`main.asm.txt` is the assembly, `try_it.tab.txt` the scene)
