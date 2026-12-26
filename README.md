@@ -2,11 +2,11 @@
 
 > Concept model. Nothing here has been built or certified. A qualified person must check the design before any use.
 
-![Frame from the simulation](images/overview.png)
+![Frame from the film](images/overview.png)
 
 Bridge saw and milling centre for stone slabs. A tilting, rotating 500 mm diamond blade and a separate milling head share one bridge, so the same machine cuts slabs to size and carves relief.
 
-**[Film (MP4)](https://github.com/sergiudanstan/marble-cnc-machine/releases/download/film-1/marble-cnc-machine.mp4)**, recorded from the interactive simulation.
+**[Film (MP4)](https://github.com/sergiudanstan/marble-cnc-machine/releases/download/film-2/marble-cnc-machine.mp4)**, rendered with a path tracer. It shows the program with an extra tilt of the blade.
 
 ![Views](images/views.png)
 
@@ -45,9 +45,9 @@ Not checked: strength, stiffness, vibration, welds, bolts, anchoring, cutting fo
 - **Falling heads** on power loss. Both vertical axes need brakes.
 - **Silica dust, noise, and water near electrics** are not dealt with in the model.
 
-## Change since the film
+## Changes
 
-The milling head sits 130 mm further right, on a saddle that is 70 mm wider. Before, the tilt motor of the saw struck the lowered milling head at about 59° of rotation. The film and the pictures above still show the earlier position.
+- **Milling head moved.** It sits 130 mm further right, on a saddle that is 70 mm wider. Before, the tilt motor of the saw struck the lowered milling head at about 59° of rotation. The [first film](https://github.com/sergiudanstan/marble-cnc-machine/releases/tag/film-1) shows the earlier position.
 
 ## Files
 
