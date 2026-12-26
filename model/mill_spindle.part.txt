@@ -8,20 +8,20 @@ part "Milling spindle, ISO 40" {
 
   param d = 140 mm in 130..140 mm "Spindle diameter"
   // Spindle body
-  sketch body_plan on xy(1580 mm) { outline = circle(d: d, center: [270 mm, -515 mm]) }
+  sketch body_plan on xy(1580 mm) { outline = circle(d: d, center: [400 mm, -515 mm]) }
   body = extrude(body_plan, 400 mm)
   // Spindle nose
-  sketch nose_plan on xy(1548 mm) { outline = circle(d: 104 mm, center: [270 mm, -515 mm]) }
+  sketch nose_plan on xy(1548 mm) { outline = circle(d: 104 mm, center: [400 mm, -515 mm]) }
   nose = extrude(nose_plan, 34 mm)
   // Rotary union and drawbar
-  sketch head_plan on xy(1978 mm) { outline = circle(d: 116 mm, center: [270 mm, -515 mm]) }
+  sketch head_plan on xy(1978 mm) { outline = circle(d: 116 mm, center: [400 mm, -515 mm]) }
   head = extrude(head_plan, 60 mm)
   // Coolant ring
-  sketch water_ring_plan on xy(1586 mm) { outline = circle(d: 150 mm, center: [270 mm, -515 mm]) - circle(d: 138 mm, center: [270 mm, -515 mm]) }
+  sketch water_ring_plan on xy(1586 mm) { outline = circle(d: 150 mm, center: [400 mm, -515 mm]) - circle(d: 138 mm, center: [400 mm, -515 mm]) }
   water_ring = extrude(water_ring_plan, 24 mm)
   // Coolant jets
-  sketch jets_plan on xy(1560 mm) { outline = repeat(circle(d: 12 mm), at: [[337 mm, -515 mm], [303.5 mm, -456.976 mm], [236.5 mm, -456.976 mm], [203 mm, -515 mm], [236.5 mm, -573.024 mm], [303.5 mm, -573.024 mm]]) }
+  sketch jets_plan on xy(1560 mm) { outline = repeat(circle(d: 12 mm), at: [[467 mm, -515 mm], [433.5 mm, -456.976 mm], [366.5 mm, -456.976 mm], [333 mm, -515 mm], [366.5 mm, -573.024 mm], [433.5 mm, -573.024 mm]]) }
   jets = extrude(jets_plan, 28 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame ax = place(origin: [270 mm, -515 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame ax = place(origin: [400 mm, -515 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

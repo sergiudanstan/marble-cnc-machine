@@ -110,7 +110,7 @@ assembly "Marble CNC bridge machine" {
   joint x_rail_seat_1 = fixed(bridge.o, x_rail[1].o, same_way: true, offset_a: place(origin: [0, -232 mm, 2120 mm], z: [0, 0, 1], x: [1, 0, 0]))
   joint pinion_left = revolute(bridge.pin_left, y_pinion[0].ax, same_way: true, at: 0 deg, follows: y_axis, ratio: -0.954930 deg/mm)
   joint pinion_right = revolute(bridge.pin_right, y_pinion[1].ax, same_way: true, at: 0 deg, follows: y_axis, ratio: 0.954930 deg/mm)
-  joint x_axis = prismatic(bridge.ax, saddle.ax, same_way: true, limit: -1050..1200 mm, at: 0 mm)
+  joint x_axis = prismatic(bridge.ax, saddle.ax, same_way: true, limit: -1050..1120 mm, at: 0 mm)
   joint screw_turn = revolute(bridge.screw, x_screw.ax, same_way: true, at: 0 deg, follows: x_axis, ratio: 9 deg/mm)
   joint saw_lift = prismatic(saddle.saw, saw_ram.up, same_way: true, limit: -236..0 mm, at: 0 mm)
   joint saw_rotate = revolute(saw_ram.up, yoke.spin, same_way: true, limit: -180..180 deg, at: 0 deg)
